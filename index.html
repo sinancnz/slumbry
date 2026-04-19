@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slumbry – Bedtime Stories & Lullabies for Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a1b4b;
+    --purple: #6c47ff;
+    --lavender: #b8a9ff;
+    --pink: #ff6eb4;
+    --yellow: #ffd166;
+    --mint: #06d6a0;
+    --sky: #a8d8ea;
+    --cream: #fff9f0;
+    --star: #ffe066;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--navy);
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS BACKGROUND ── */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 40px;
+  }
+
+  .moon {
+    font-size: 72px;
+    animation: float 4s ease-in-out infinite;
+    display: block;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 24px rgba(255,214,102,0.6));
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  .logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(52px, 12vw, 88px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 50%, var(--lavender) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    letter-spacing: -1px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .tagline {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(18px, 4vw, 26px);
+    font-weight: 600;
+    color: var(--lavender);
+    margin: 12px 0 32px;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 18px 44px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(108,71,255,0.5), 0 0 0 0 rgba(255,110,180,0.4);
+    animation: fadeUp 0.7s 0.3s ease both, pulse 2.5s 1.2s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 16px 48px rgba(108,71,255,0.6);
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(108,71,255,0.5), 0 0 0 0 rgba(255,110,180,0.4); }
+    50% { box-shadow: 0 8px 32px rgba(108,71,255,0.5), 0 0 0 12px rgba(255,110,180,0); }
+  }
+  .apple-icon { font-size: 22px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  /* ── SCREENSHOTS ── */
+  .screenshots-section {
+    position: relative;
+    z-index: 1;
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: 'Baloo 2', cursive;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 800;
+    margin-bottom: 40px;
+    line-height: 1.15;
+  }
+
+  .screens-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .screen-card {
+    width: 200px;
+    height: 360px;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+  }
+  .screen-card:hover { transform: translateY(-8px) rotate(-1deg); }
+  .screen-card:nth-child(2) { transform: translateY(-20px); }
+  .screen-card:nth-child(2):hover { transform: translateY(-28px) rotate(1deg); }
+
+  .screen-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+  }
+  .screen-bg.s1 { background: linear-gradient(160deg, #2d1b69, #6c47ff); }
+  .screen-bg.s2 { background: linear-gradient(160deg, #1a1b4b, #3d2c8d); }
+  .screen-bg.s3 { background: linear-gradient(160deg, #0d1b2a, #1e4d6b); }
+
+  .screen-icon { font-size: 48px; }
+  .screen-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .screen-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .screen-dots {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+  }
+  .dot.active { background: var(--yellow); width: 16px; border-radius: 3px; }
+
+  /* ── FEATURES ── */
+  .features-section {
+    position: relative;
+    z-index: 1;
+    padding: 60px 24px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 28px 24px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 24px 24px 0 0;
+  }
+  .feature-card.c1::before { background: linear-gradient(90deg, var(--yellow), var(--pink)); }
+  .feature-card.c2::before { background: linear-gradient(90deg, var(--mint), var(--sky)); }
+  .feature-card.c3::before { background: linear-gradient(90deg, var(--purple), var(--lavender)); }
+  .feature-card.c4::before { background: linear-gradient(90deg, var(--pink), var(--yellow)); }
+
+  .feature-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .feature-emoji {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .feature-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-cta {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 24px 80px;
+    background: linear-gradient(0deg, rgba(108,71,255,0.15) 0%, transparent 100%);
+  }
+
+  .bottom-cta .logo-small {
+    font-family: 'Baloo 2', cursive;
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--yellow), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .bottom-cta p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── CLOUD DIVIDER ── */
+  .cloud-divider {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 8px;
+    opacity: 0.3;
+    padding: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="moon">🌙</span>
+  <h1 class="logo">Slumbry</h1>
+  <p class="tagline">Bedtime stories & lullabies<br>your little one will love ✨</p>
+  <a href="https://apps.apple.com/app/id6759854818" class="cta-btn">
+    <span class="apple-icon">🍎</span> Download on the App Store
+  </a>
+  <p class="hero-sub">Free to download · Ages 0–10</p>
+</section>
+
+<div class="cloud-divider">☁️ ☁️ ☁️</div>
+
+<!-- SCREENSHOTS -->
+<section class="screenshots-section">
+  <p class="section-label">See it in action</p>
+  <h2 class="section-title">Everything your child<br>needs for a perfect sleep 🌟</h2>
+
+  <div class="screens-row">
+    <div class="screen-card">
+      <div class="screen-bg s1">
+        <span class="screen-icon">📖</span>
+        <p class="screen-text">Bedtime Stories</p>
+        <p class="screen-sub">50+ magical stories read aloud</p>
+        <div class="screen-dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-card">
+      <div class="screen-bg s2">
+        <span class="screen-icon">🎵</span>
+        <p class="screen-text">Lullabies</p>
+        <p class="screen-sub">Gentle songs to drift off to</p>
+        <div class="screen-dots">
+          <div class="dot"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-card">
+      <div class="screen-bg s3">
+        <span class="screen-icon">🌊</span>
+        <p class="screen-text">Ambient Sounds</p>
+        <p class="screen-sub">Rain, ocean, white noise & more</p>
+        <div class="screen-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot active"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cloud-divider">⭐ ⭐ ⭐</div>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div style="text-align:center">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Made with love<br>for bedtime 💜</h2>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card c1">
+      <span class="feature-emoji">📚</span>
+      <h3 class="feature-title">50+ Bedtime Stories</h3>
+      <p class="feature-desc">Original stories narrated in a warm, soothing voice. New stories added regularly.</p>
+    </div>
+    <div class="feature-card c2">
+      <span class="feature-emoji">🎶</span>
+      <h3 class="feature-title">Calming Lullabies</h3>
+      <p class="feature-desc">Classic and original lullabies crafted to help babies and toddlers fall asleep faster.</p>
+    </div>
+    <div class="feature-card c3">
+      <span class="feature-emoji">🌙</span>
+      <h3 class="feature-title">Ambient Sounds</h3>
+      <p class="feature-desc">Rain, ocean waves, white noise, and more — 20+ sounds for deeper, longer sleep.</p>
+    </div>
+    <div class="feature-card c4">
+      <span class="feature-emoji">⏰</span>
+      <h3 class="feature-title">Sleep Timer</h3>
+      <p class="feature-desc">Set a timer and let Slumbry turn off automatically — no need to check your phone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="logo-small">🌙 Slumbry</div>
+  <p>Start your child's bedtime routine tonight.</p>
+  <a href="https://apps.apple.com/app/id6759854818" class="cta-btn">
+    <span class="apple-icon">🍎</span> Download Free on App Store
+  </a>
+  <div class="badge-row">
+    <div class="badge">✅ Free to download</div>
+    <div class="badge">👶 Ages 0–10</div>
+    <div class="badge">🔒 Kid-safe content</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Slumbry · <a href="#" style="color:inherit">Privacy Policy</a> · <a href="#" style="color:inherit">Support</a>
+</footer>
+
+<script>
+  // Generate stars
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --dur: ${2 + Math.random() * 3}s;
+      --delay: ${Math.random() * 4}s;
+    `;
+    container.appendChild(star);
+  }
+</script>
+</body>
+</html>
